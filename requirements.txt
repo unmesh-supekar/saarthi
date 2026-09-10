@@ -1,0 +1,16 @@
+langchain
+langgraph
+langsmith
+langchain-ollama
+langchain-groq
+deepagents
+ollama
+requests
+python-dotenv
+litellm
+langchain-litellm
+streamlit
+strands-agents
+strands-agents-tools
+strands-agents[litellm]
+langfuse
