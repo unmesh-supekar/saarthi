@@ -14,10 +14,10 @@ BASE_URL = f"https://{SN_INSTANCE}.service-now.com/api/now/table"
 # LLM_PROVIDER = "groq"
 ACTIVE_MODEL = "tools"
 
-OLLAMA_MODEL = "qwen3:8b"
+OLLAMA_MODEL = "ollama/qwen3:8b"
 OLLAMA_BASE_URL = "http://localhost:11434"
 
-GROQ_MODEL = "groq/qwen/qwen3.6-27b"
+GROQ_MODEL = "groq/openai/gpt-oss-20b"
 GROQ_API_KEY = os.getenv("GROQ_KEY")
 
 LANGFUSE_PUBLIC_KEY=os.getenv("LANGFUSE_PUBLIC_KEY")
