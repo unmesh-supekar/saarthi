@@ -53,39 +53,80 @@ class FetchRecords:
 
         return "^".join(query_parts)
 
+    # def fetch(
+    #     self,
+    #     table_name: str,
+    #     filters: dict | None = None,
+    #     limit: int = 10,
+    #     offset: int = 0,
+    # ):
+    #     """
+    #     Fetch records from a ServiceNow table.
+
+    #     Parameters
+    #     ----------
+    #     table_name:
+    #         ServiceNow table name.
+    #         Example: incident
+
+    #     filters:
+    #         Dictionary containing ServiceNow filters.
+
+    #         Example:
+    #             {
+    #                 "priority": "1",
+    #                 "active": True
+    #             }
+
+    #     limit:
+    #         Maximum number of records to return.
+
+    #     offset:
+    #         Pagination offset.
+    #     """
+
+    #     query = self.build_query(filters)
+
+    #     params = {
+    #         "sysparm_query": query,
+    #         "sysparm_limit": limit,
+    #         "sysparm_offset": offset,
+    #     }
+
+    #     response = self.client.get_records(
+    #         table_name=table_name,
+    #         params=params,
+    #     )
+
+    #     if not response["success"]:
+
+    #         return {
+    #             "success": False,
+    #             "table": table_name,
+    #             "query": query,
+    #             "count": 0,
+    #             "records": [],
+    #             "error": response["error"],
+    #         }
+
+    #     records = response["data"]
+
+    #     return {
+    #         "success": True,
+    #         "table": table_name,
+    #         "query": query,
+    #         "count": len(records),
+    #         "records": records,
+    #         "error": None,
+    #     }
+
     def fetch(
         self,
         table_name: str,
-        filters: dict | None = None,
+        query: str = "",
         limit: int = 10,
         offset: int = 0,
     ):
-        """
-        Fetch records from a ServiceNow table.
-
-        Parameters
-        ----------
-        table_name:
-            ServiceNow table name.
-            Example: incident
-
-        filters:
-            Dictionary containing ServiceNow filters.
-
-            Example:
-                {
-                    "priority": "1",
-                    "active": True
-                }
-
-        limit:
-            Maximum number of records to return.
-
-        offset:
-            Pagination offset.
-        """
-
-        query = self.build_query(filters)
 
         params = {
             "sysparm_query": query,
@@ -120,51 +161,54 @@ class FetchRecords:
             "error": None,
         }
 
-
 if __name__ == "__main__":
 
     fetcher = FetchRecords()
 
-    # tables = [
-    #     "incident",
-    #     "change_request",
-    #     "task",
-    #     "problem"
-    # ]
+    tables = [
+        "incident",
+        "change_request",
+        "task",
+        "problem"
+    ]
 
-    # for table in tables:
+    for table in tables:
 
-    #     result = fetcher.fetch(
-    #         table_name=table,
-    #         limit=1
-    #     )
+        result = fetcher.fetch(
+            table_name=table,
+            limit=1
+        )
 
-    #     if result["success"]:
-    #         print(f"✅ {table} table is accessible")
-    #     else:
-    #         print(f"❌ {table} table is NOT accessible")
-    #         print(f"   Error: {result['error']}")
+        if result["success"]:
+            print(f"✅ {table} table is accessible")
+        else:
+            print(f"❌ {table} table is NOT accessible")
+            print(f"   Error: {result['error']}")
 
-    result = fetcher.fetch(
-        table_name="incident",
-        filters={
-            "priority": "1",
-            "active": True,
-        },
-        limit=5,
-    )
 
-    print("\n" + "=" * 70)
-    print("FETCH RESULT")
-    print("=" * 70)
 
-    print(f"Table : {result['table']}")
-    print(f"Query : {result['query']}")
-    print(f"Count : {result['count']}")
-    print(f"Error : {result['error']}")
+            
 
-    print("\nRecords:\n")
+    # result = fetcher.fetch(
+    #     table_name="incident",
+    #     filters={
+    #         "priority": "1",
+    #         "active": True,
+    #     },
+    #     limit=5,
+    # )
 
-    for record in result["records"]:
-        pprint(record)
-        print(f"No. of records fetched: {len(result["records"])}")
+    # print("\n" + "=" * 70)
+    # print("FETCH RESULT")
+    # print("=" * 70)
+
+    # print(f"Table : {result['table']}")
+    # print(f"Query : {result['query']}")
+    # print(f"Count : {result['count']}")
+    # print(f"Error : {result['error']}")
+
+    # print("\nRecords:\n")
+
+    # for record in result["records"]:
+    #     pprint(record)
+    #     print(f"No. of records fetched: {len(result["records"])}")
