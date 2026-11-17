@@ -6,7 +6,7 @@ from pprint import pformat
 
 from langchain_core.messages import AIMessage, HumanMessage, ToolMessage
 
-from models.fetch_agent import agent
+from models.archive.fetch_agent import agent
 
 
 # -------------------------------------------------------

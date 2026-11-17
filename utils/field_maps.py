@@ -18,6 +18,14 @@ FIELD_MAPS = {
         "comments",
         "work_notes",
         "close_notes",
+        "subcategory",
+        "urgency",
+        "cmdb_ci",
+        "business_service",
+        "close_code",
+        "resolved_at",
+        "resolved_by",
+        "caused_by",
     ],
 
     "change_request": [

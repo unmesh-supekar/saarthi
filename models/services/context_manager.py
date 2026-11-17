@@ -6,7 +6,7 @@ import math
 from utils.field_maps import FIELD_MAPS
 from utils.chunker import CHUNK_CONFIG
 
-from models.fetch_records import FetchRecords
+from models.services.fetch_records import FetchRecords
 
 
 class ContextManager:

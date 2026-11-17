@@ -52,10 +52,46 @@ class ServiceNowClient:
                 "data": response.json().get("result", [])
             }
 
-        except requests.exceptions.RequestException as e:
+        except requests.exceptions.HTTPError as e:
+            print("\nHTTP ERROR")
+            print(f"Table: {table_name}")
+            print(f"Status code: {response.status_code}")
+            print(f"URL: {response.url}")
+            print(f"Response body: {response.text}")
+
             return {
                 "success": False,
-                "error": str(e)
+                "error": str(e),
+            }
+
+        except requests.exceptions.Timeout as e:
+            print(f"\nRequest timed out for table: {table_name}")
+            return {
+                "success": False,
+                "error": str(e),
+            }
+
+        except requests.exceptions.ConnectionError as e:
+            print(f"\nConnection error for table: {table_name}")
+            return {
+                "success": False,
+                "error": str(e),
+            }
+
+        except requests.exceptions.RequestException as e:
+            print(f"\nRequest failed for table: {table_name}")
+            print(f"Error: {e}")
+            return {
+                "success": False,
+                "error": str(e),
+            }
+
+        except ValueError as e:
+            print(f"\nInvalid JSON response for table: {table_name}")
+            print(f"Error: {e}")
+            return {
+                "success": False,
+                "error": str(e),
             }
     
 

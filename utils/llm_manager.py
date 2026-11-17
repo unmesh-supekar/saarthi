@@ -101,18 +101,56 @@ from config import (
 )
 
 
-def get_llm():
+# def get_llm():
 
-    print(f"\nUsing Model : {ACTIVE_MODEL}\n")
+#     print(f"\nUsing Model : {ACTIVE_MODEL}\n")
+
+#     if ACTIVE_MODEL == "tools":
+
+#         return LiteLLMModel(
+#             model_id=GROQ_MODEL,
+#             params={
+#                 "temperature": 0,
+#                 # "max_tokens": 8000,
+#                 "api_key": GROQ_API_KEY,
+#                 "response_format": {"type": "json_object"},
+#             }
+#         )
+
+#     elif ACTIVE_MODEL == "offline":
+
+#         return LiteLLMModel(
+#             model_id=OLLAMA_MODEL,
+#             params={
+#                 "temperature": 0,
+#                 # "max_tokens": 8000,
+#                 "api_base": OLLAMA_BASE_URL,
+#             }
+#         )
+
+#     else:
+
+#         raise ValueError(
+#             f"Unsupported ACTIVE_MODEL: {ACTIVE_MODEL}"
+#         )
+
+def get_llm(json_mode: bool = True):
+
+    print(f"\nUsing Model : {ACTIVE_MODEL} | json_mode={json_mode}\n")
 
     if ACTIVE_MODEL == "tools":
 
+        params = {
+            "temperature": 0,
+            "api_key": GROQ_API_KEY,
+        }
+
+        if json_mode:
+            params["response_format"] = {"type": "json_object"}
+
         return LiteLLMModel(
             model_id=GROQ_MODEL,
-            params={
-                "temperature": 0,
-                "api_key": GROQ_API_KEY,
-            }
+            params=params,
         )
 
     elif ACTIVE_MODEL == "offline":
@@ -127,6 +165,4 @@ def get_llm():
 
     else:
 
-        raise ValueError(
-            f"Unsupported ACTIVE_MODEL: {ACTIVE_MODEL}"
-        )
+        raise ValueError(f"Unsupported ACTIVE_MODEL: {ACTIVE_MODEL}")

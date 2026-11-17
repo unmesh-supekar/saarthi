@@ -3,10 +3,10 @@ sys.path.append(r'C:\Users\unmes\agent_dev\project_management')
 
 from deepagents import create_deep_agent
 from langchain.agents import create_agent
-from models.fetch_records import FetchRecords
+from models.services.fetch_records import FetchRecords
 from typing import Optional
 from langchain_core.tools import tool
-from models.fetch_records import FetchRecords
+from models.services.fetch_records import FetchRecords
 from pprint import pprint
 from utils.llm_manager import get_llm
 from prompts.fetch_agent_prompt import system_prompt

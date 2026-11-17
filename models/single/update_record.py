@@ -1,6 +1,6 @@
 import sys
 sys.path.append(r'C:\Users\unmes\agent_dev\project_management')
-from models.base_client import ServiceNowClient
+from models.services.base_client import ServiceNowClient
 from pprint import pprint
 
 
