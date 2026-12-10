@@ -107,79 +107,79 @@ class FetchRecords:
             "error": None,
         }
 
-# if __name__ == "__main__":
-
-#     fetcher = FetchRecords()
-
-#     tables = [
-#         "incident",
-#         "change_request",
-#         "task",
-#         "problem"
-#     ]
-
-#     for table in tables:
-#         result = fetcher.fetch(
-#             table_name=table,
-#             limit=1
-#         )
-
-#         if result["success"]:
-#             print(f"✅ {table} table is accessible")
-#         else:
-#             print(f"❌ {table} table is NOT accessible")
-#             print(f"   Error: {result['error']}")
-
 if __name__ == "__main__":
 
     fetcher = FetchRecords()
 
-    text_fields = ["description", "work_notes", "comments", "close_notes"]
+    tables = [
+        "incident",
+        "change_request",
+        "task",
+        "problem"
+    ]
 
-    fields = [
-        "number", "short_description", "state", "priority", "category",
-        "subcategory", "assignment_group", "assigned_to", "cmdb_ci",
-        "business_service", "close_code", "caused_by",
-    ] + text_fields
-
-    result = fetcher.fetch(
-        table_name="incident",
-        limit=20,
-        fields=fields,
-    )
-
-    if not result["success"]:
-        print(f"Fetch failed: {result['error']}")
-
-    else:
-        rows = []
-
-        for record in result["records"]:
-
-            lengths = {f: len(record.get(f) or "") for f in text_fields}
-
-            filled = sum(1 for f in fields if record.get(f))
-
-            rows.append({
-                "number": record["number"],
-                "short": (record.get("short_description") or "")[:40],
-                "filled": filled,
-                "total_text": sum(lengths.values()),
-                **lengths,
-            })
-
-        # Richest first: most filled fields, then most text.
-        rows.sort(key=lambda r: (r["filled"], r["total_text"]), reverse=True)
-
-        print(f"\nFetched {len(rows)} incidents, richest first\n")
-        print(
-            f"{'NUMBER':<12}{'FILLED':<8}{'TEXT':<7}"
-            f"{'DESC':<6}{'WORK':<6}{'COMM':<6}{'CLOSE':<6}SHORT DESCRIPTION"
+    for table in tables:
+        result = fetcher.fetch(
+            table_name=table,
+            limit=1
         )
 
-        for r in rows:
-            print(
-                f"{r['number']:<12}{r['filled']:<8}{r['total_text']:<7}"
-                f"{r['description']:<6}{r['work_notes']:<6}"
-                f"{r['comments']:<6}{r['close_notes']:<6}{r['short']}"
-            )
+        if result["success"]:
+            print(f"✅ {table} table is accessible")
+        else:
+            print(f"❌ {table} table is NOT accessible")
+            print(f"   Error: {result['error']}")
+
+# if __name__ == "__main__":
+
+#     fetcher = FetchRecords()
+
+#     text_fields = ["description", "work_notes", "comments", "close_notes"]
+
+#     fields = [
+#         "number", "short_description", "state", "priority", "category",
+#         "subcategory", "assignment_group", "assigned_to", "cmdb_ci",
+#         "business_service", "close_code", "caused_by",
+#     ] + text_fields
+
+#     result = fetcher.fetch(
+#         table_name="incident",
+#         limit=20,
+#         fields=fields,
+#     )
+
+#     if not result["success"]:
+#         print(f"Fetch failed: {result['error']}")
+
+#     else:
+#         rows = []
+
+#         for record in result["records"]:
+
+#             lengths = {f: len(record.get(f) or "") for f in text_fields}
+
+#             filled = sum(1 for f in fields if record.get(f))
+
+#             rows.append({
+#                 "number": record["number"],
+#                 "short": (record.get("short_description") or "")[:40],
+#                 "filled": filled,
+#                 "total_text": sum(lengths.values()),
+#                 **lengths,
+#             })
+
+#         # Richest first: most filled fields, then most text.
+#         rows.sort(key=lambda r: (r["filled"], r["total_text"]), reverse=True)
+
+#         print(f"\nFetched {len(rows)} incidents, richest first\n")
+#         print(
+#             f"{'NUMBER':<12}{'FILLED':<8}{'TEXT':<7}"
+#             f"{'DESC':<6}{'WORK':<6}{'COMM':<6}{'CLOSE':<6}SHORT DESCRIPTION"
+#         )
+
+#         for r in rows:
+#             print(
+#                 f"{r['number']:<12}{r['filled']:<8}{r['total_text']:<7}"
+#                 f"{r['description']:<6}{r['work_notes']:<6}"
+#                 f"{r['comments']:<6}{r['close_notes']:<6}{r['short']}"
+#             )

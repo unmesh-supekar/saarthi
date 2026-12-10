@@ -11,7 +11,8 @@ from models.retrievers.operational_retriever import OperationalRetriever
 
 from models.responders.analytical_responder import AnalyticalResponder
 from models.responders.operational_responder import OperationalResponder
-
+from langfuse import get_client,observe,propagate_attributes
+# from langsmith import traceable
 
 class ServiceNowAssistant:
 
@@ -97,7 +98,8 @@ class ServiceNowAssistant:
     # --------------------------------------------------
     # QUERY EXECUTION
     # --------------------------------------------------
-
+    # @traceable(name="process_query", run_type="chain")
+    @observe(name="saarthi.process_query", as_type="agent")
     def process_query(self, user_query: str) -> dict:
 
         try:

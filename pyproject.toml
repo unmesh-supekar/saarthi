@@ -20,5 +20,7 @@ dependencies = [
     "strands-agents",
     "strands-agents[litellm]",
     "strands-agents-tools",
-    "langfuse"
+    "langfuse",
+    "uvicorn",
+    "fastapi"
     ]
