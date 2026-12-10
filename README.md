@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/images/banner.jpg" alt="SAARTHI: your service desk, guided by reason" width="100%">
+</p>
+
 # SAARTHI
 
 **ServiceNow Analytics and AI Reasoning for Ticket Handling and Insights**
@@ -7,7 +11,15 @@ SAARTHI is an AI assistant for your ServiceNow instance. Ask questions in plain 
 > *Saarthi* (सारथी) means "charioteer", the guide who steers. That is the idea: help service-desk teams navigate their tickets with clarity.
 
 ---
+## Why SAARTHI
 
+Service desks drown in tickets, filters and reports before anyone finds the insight. SAARTHI lets you ask once and understand instantly.
+
+<p align="center">
+  <img src="docs/images/challenge.jpg" alt="Too many tickets. Too little clarity." width="85%">
+</p>
+
+___
 ## What it can do
 
 | Mode | What you ask | What you get |
@@ -207,6 +219,11 @@ To trace the individual steps (categorize, plan, retrieve, respond), add `@obser
 - *Perform root cause analysis for incident INC0000601 and summarise the likely cause and next steps.*
 - *Find incidents related to SAP access issues and summarise the recurring symptoms and common causes.*
 - *Retrieve the latest change requests.*
+
+
+<p align="center">
+  <img src="docs/images/observability.jpg" alt="Langfuse tracing table showing saarthi.process_query traces" width="85%">
+</p>
 
 ---
 
